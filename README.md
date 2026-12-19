@@ -17,9 +17,9 @@
 
 ## 下载与安装
 
-- **Windows 安装包**：下载文件名带 `安装包` 的 `.exe`，双击后按提示安装。安装到当前用户目录，不需要管理员权限。
-- **便携版 / 压缩包**：下载 `.zip` 并解压后直接运行。
-- **校验文件**：每个文件在发布页和 `apps.json` 中都提供了 SHA256，可在 PowerShell 中执行 `Get-FileHash -Algorithm SHA256 <文件名>` 核对。
+- **Windows 安装包**：下载 `ExcelCleaner-v<版本>-Setup.exe`，双击后按提示安装。安装到当前用户目录，不需要管理员权限。
+- **便携版**：下载 `ExcelCleaner-v<版本>-Portable.zip` 并解压后直接运行。
+- **校验**：发布页和 `apps.json` 均提供 SHA256 与文件大小，可在 PowerShell 中执行 `Get-FileHash -Algorithm SHA256 <文件名>` 核对。
 
 ## 目录结构
 
