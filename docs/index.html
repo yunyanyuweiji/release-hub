@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="云烟雨未霁的程序发布中心：集中查看 Windows 小工具、浏览器扩展、油猴脚本和游戏 Mod 的最新版本与下载。">
+<title>程序发布中心</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --bg-elev: #ffffff;
+    --text: #172033;
+    --muted: #5d6b82;
+    --border: #dfe6f0;
+    --accent: #2563eb;
+    --accent-2: #0ea5e9;
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+    --radius: 18px;
+    --warn: #b45309;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --danger: #b91c1c;
+    --danger-soft: rgba(239, 68, 68, 0.12);
+    --ok: #047857;
+    --ok-soft: rgba(16, 185, 129, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --bg-elev: #111a2c;
+      --text: #e8eefb;
+      --muted: #94a3b8;
+      --border: #22304a;
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #fca5a5;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --ok: #6ee7b7;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Header */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(900px 300px at 88% -20%, rgba(37, 99, 235, 0.18), transparent 62%),
+      radial-gradient(720px 260px at 2% 0%, rgba(14, 165, 233, 0.13), transparent 60%);
+    padding: 34px 0 30px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    flex: none;
+  }
+
+  .eyebrow {
+    margin: 0 0 2px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(23, 32, 51, 0.05);
+  }
+
+  .repo-link:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+
+  .lead {
+    margin: 20px 0 12px;
+    max-width: 66ch;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .hero-meta .dot { opacity: 0.55; }
+
+  /* Toolbar */
+  main { padding: 26px 0 44px; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  .filter-btn .count {
+    margin-left: 5px;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .filter-btn[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
+  }
+
+  .search input {
+    width: min(290px, 74vw);
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .search input::placeholder { color: var(--muted); opacity: 0.8; }
+
+  /* Status */
+  .status {
+    margin: 8px 0 22px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--bg-elev);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  .status[hidden] { display: none; }
+
+  .status.error { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+
+  .status .retry-btn {
+    margin-top: 12px;
+    appearance: none;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .status .hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: rise 0.25s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .app-name {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .app-id {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+
+  .version {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .badge.type { background: var(--accent-soft); color: var(--accent); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+  /* Notes */
+  .notes {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(127, 127, 127, 0.035);
+    overflow: hidden;
+  }
+
+  .notes summary {
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    list-style: none;
+    user-select: none;
+  }
+
+  .notes summary::-webkit-details-marker { display: none; }
+
+  .notes summary::before {
+    content: "▸";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+  }
+
+  .notes[open] summary::before { transform: rotate(90deg); }
+
+  .notes-body {
+    padding: 0 12px 12px;
+    font-size: 13px;
+    white-space: pre-line;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  /* Assets */
+  .assets {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .asset {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--bg-elev);
+  }
+
+  .asset-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .download {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .download:hover { color: var(--accent); text-decoration: none; }
+
+  .download .kind {
+    flex: none;
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .download .name {
+    overflow-wrap: anywhere;
+  }
+
+  .size {
+    flex: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sha-row {
+    margin-top: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sha-row code {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-btn {
+    flex: none;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 3px 7px;
+    font: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .card.yanked .assets { opacity: 0.55; }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .release-link {
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0 28px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .footer p { margin: 0; }
+
+  .noscript {
+    margin: 20px auto;
+    width: min(1120px, calc(100% - 40px));
+    padding: 14px 18px;
+    border: 1px solid var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .wrap { width: min(100% - 28px, 1120px); }
+    .hero { padding: 24px 0 22px; }
+    .toolbar { align-items: stretch; }
+    .search input { width: 100%; }
+    .search { flex: 1 1 100%; }
+    .asset-main { align-items: flex-start; flex-direction: column; gap: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">发</span>
+          <div>
+            <p class="eyebrow">RELEASE HUB</p>
+            <h1>程序发布中心</h1>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yunyanyuweiji/release-hub" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+      </div>
+      <p class="lead">这里集中展示我维护的 Windows 小工具、浏览器扩展、油猴脚本和游戏 Mod 的最新版本、更新说明与下载入口。</p>
+      <div class="hero-meta">
+        <span id="updated">正在读取清单…</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="apps.json">更新清单 apps.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" id="toolbar" hidden>
+      <div class="filters" id="filters" role="group" aria-label="按类型筛选"></div>
+      <label class="search">
+        <span class="sr-only">搜索程序</span>
+        <input id="search" type="search" placeholder="搜索程序名称或更新说明" autocomplete="off">
+      </label>
+    </section>
+
+    <section id="status" class="status" aria-live="polite">正在加载发布清单…</section>
+    <section id="grid" class="grid" aria-label="程序列表"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>发布页和更新清单由 GitHub Pages 托管。</p>
+      <p><a href="apps.json">apps.json</a> · <a href="https://github.com/yunyanyuweiji/release-hub" target="_blank" rel="noopener noreferrer">release-hub</a></p>
+    </div>
+  </footer>
+
+  <noscript><div class="noscript">需要启用 JavaScript 才能显示发布清单。</div></noscript>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TYPE_LABELS = {
+        "windows-app": "Windows 应用",
+        "chrome-extension": "Chrome 扩展",
+        "userscript": "油猴脚本",
+        "mod": "游戏 Mod"
+      };
+
+      var ASSET_LABELS = {
+        "installer": "安装包",
+        "portable": "便携版",
+        "zip": "压缩包",
+        "script": "脚本",
+        "crx": "扩展包"
+      };
+
+      var state = {
+        apps: [],
+        activeType: "all",
+        query: "",
+        updatedAt: ""
+      };
+
+      var grid = document.getElementById("grid");
+      var statusEl = document.getElementById("status");
+      var toolbar = document.getElementById("toolbar");
+      var filtersEl = document.getElementById("filters");
+      var searchEl = document.getElementById("search");
+      var updatedEl = document.getElementById("updated");
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function typeLabel(type) {
+        return TYPE_LABELS[type] || type || "其他";
+      }
+
+      function assetLabel(kind) {
+        return ASSET_LABELS[kind] || kind || "文件";
+      }
+
+      function safeHttps(value) {
+        if (typeof value !== "string" || !value) return null;
+        try {
+          var url = new URL(value);
+          return url.protocol === "https:" ? url.href : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function formatDate(value) {
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
+      }
+
+      function formatDateTime(value) {
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return "";
+        try {
+          return d.toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" });
+        } catch (err) {
+          return d.toLocaleString("zh-CN");
+        }
+      }
+
+      function formatBytes(bytes) {
+        var n = Number(bytes);
+        if (!isFinite(n) || n < 0) return "";
+        if (n < 1024) return n + " B";
+        var units = ["KB", "MB", "GB", "TB"];
+        var value = n;
+        var i = -1;
+        do {
+          value /= 1024;
+          i += 1;
+        } while (value >= 1024 && i < units.length - 1);
+        return value.toFixed(value >= 100 ? 0 : 1) + " " + units[i];
+      }
+
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function setStatus(kind, title, hint, retry) {
+        statusEl.hidden = false;
+        statusEl.className = "status" + (kind ? " " + kind : "");
+        clear(statusEl);
+        statusEl.appendChild(el("div", "title", title));
+        if (hint) statusEl.appendChild(el("span", "hint", hint));
+        if (retry) {
+          var btn = el("button", "retry-btn", "重试");
+          btn.type = "button";
+          btn.addEventListener("click", loadManifest);
+          statusEl.appendChild(document.createElement("br"));
+          statusEl.appendChild(btn);
+        }
+      }
+
+      function normalizeApps(manifest) {
+        if (!manifest || manifest.schema !== 1 || !manifest.apps || typeof manifest.apps !== "object") {
+          throw new Error("清单格式不受支持");
+        }
+        var apps = [];
+        Object.keys(manifest.apps).forEach(function (id) {
+          var raw = manifest.apps[id];
+          if (!raw || typeof raw !== "object") return;
+          if (!raw.name || !raw.version) return;
+          apps.push({
+            id: id,
+            name: String(raw.name),
+            type: typeof raw.type === "string" ? raw.type : "",
+            version: String(raw.version),
+            channel: typeof raw.channel === "string" ? raw.channel : "stable",
+            publishedAt: raw.publishedAt || "",
+            notes: raw.notes == null ? "" : String(raw.notes),
+            mandatory: raw.mandatory === true,
+            minVersion: raw.minVersion == null ? null : String(raw.minVersion),
+            releaseUrl: safeHttps(raw.releaseUrl),
+            assets: Array.isArray(raw.assets) ? raw.assets : [],
+            yanked: raw.yanked === true
+          });
+        });
+        apps.sort(function (a, b) {
+          return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
+        });
+        return apps;
+      }
+
+      function renderFilters() {
+        clear(filtersEl);
+        var counts = {};
+        state.apps.forEach(function (app) {
+          counts[app.type] = (counts[app.type] || 0) + 1;
+        });
+        var types = Object.keys(counts).sort(function (a, b) {
+          return typeLabel(a).localeCompare(typeLabel(b), "zh-CN");
+        });
+
+        function addFilter(key, label, count) {
+          var btn = el("button", "filter-btn");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", state.activeType === key ? "true" : "false");
+          btn.appendChild(document.createTextNode(label));
+          btn.appendChild(el("span", "count", String(count)));
+          btn.addEventListener("click", function () {
+            state.activeType = key;
+            renderFilters();
+            renderGrid();
+          });
+          filtersEl.appendChild(btn);
+        }
+
+        addFilter("all", "全部", state.apps.length);
+        types.forEach(function (type) {
+          addFilter(type, typeLabel(type), counts[type]);
+        });
+      }
+
+      function renderAsset(asset, yanked) {
+        var box = el("div", "asset");
+        var name = asset && asset.name ? String(asset.name) : "";
+        var kind = asset && asset.kind ? String(asset.kind) : "file";
+        var url = safeHttps(asset && asset.url);
+
+        var main = el("div", "asset-main");
+        if (url) {
+          var link = el("a", "download");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          if (yanked) {
+            link.title = "该版本已撤回，不建议下载";
+          }
+          link.appendChild(el("span", "kind", assetLabel(kind)));
+          link.appendChild(el("span", "name", name || "下载"));
+          main.appendChild(link);
+        } else {
+          var plain = el("span", "download");
+          plain.appendChild(el("span", "kind", assetLabel(kind)));
+          plain.appendChild(el("span", "name", name || "文件"));
+          main.appendChild(plain);
+        }
+
+        var size = formatBytes(asset && asset.size);
+        if (size) main.appendChild(el("span", "size", size));
+        box.appendChild(main);
+
+        if (asset && typeof asset.sha256 === "string" && asset.sha256) {
+          var shaRow = el("div", "sha-row");
+          var hash = asset.sha256.toLowerCase();
+          shaRow.appendChild(el("code", "", hash));
+          var copyBtn = el("button", "copy-btn", "复制 SHA256");
+          copyBtn.type = "button";
+          copyBtn.setAttribute("data-hash", hash);
+          shaRow.appendChild(copyBtn);
+          box.appendChild(shaRow);
+        }
+        return box;
+      }
+
+      function renderCard(app) {
+        var card = el("article", "card" + (app.yanked ? " yanked" : ""));
+
+        var head = el("div", "card-head");
+        var titleWrap = el("div");
+        titleWrap.appendChild(el("h2", "app-name", app.name));
+        titleWrap.appendChild(el("p", "app-id", app.id));
+        head.appendChild(titleWrap);
+        head.appendChild(el("span", "version", "v" + app.version));
+        card.appendChild(head);
+
+        var meta = el("div", "meta-row");
+        meta.appendChild(el("span", "badge type", typeLabel(app.type)));
+        var dateText = formatDate(app.publishedAt);
+        if (dateText) {
+          var time = el("time", "", dateText);
+          if (app.publishedAt) time.dateTime = app.publishedAt;
+          meta.appendChild(time);
+        }
+        if (app.mandatory) meta.appendChild(el("span", "badge warn", "强制更新"));
+        if (app.yanked) meta.appendChild(el("span", "badge danger", "已撤回"));
+        if (app.channel && app.channel !== "stable") meta.appendChild(el("span", "badge warn", app.channel));
+        card.appendChild(meta);
+
+        if (app.notes) {
+          var details = el("details", "notes");
+          if (app.notes.length <= 260) details.open = true;
+          details.appendChild(el("summary", "", "更新说明"));
+          details.appendChild(el("div", "notes-body", app.notes));
+          card.appendChild(details);
+        }
+
+        if (app.assets.length) {
+          var assets = el("div", "assets");
+          app.assets.forEach(function (asset) {
+            assets.appendChild(renderAsset(asset, app.yanked));
+          });
+          card.appendChild(assets);
+        }
+
+        if (app.releaseUrl) {
+          var foot = el("div", "card-foot");
+          var link = el("a", "release-link", "发布页与版本历史 →");
+          link.href = app.releaseUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          foot.appendChild(link);
+          card.appendChild(foot);
+        }
+
+        return card;
+      }
+
+      function renderGrid() {
+        clear(grid);
+        var query = state.query.trim().toLowerCase();
+        var visible = state.apps.filter(function (app) {
+          if (state.activeType !== "all" && app.type !== state.activeType) return false;
+          if (!query) return true;
+          var haystack = [app.name, app.id, app.notes, typeLabel(app.type), app.version].join("\n").toLowerCase();
+          return haystack.indexOf(query) !== -1;
+        });
+
+        if (visible.length) {
+          statusEl.hidden = true;
+          visible.forEach(function (app) {
+            grid.appendChild(renderCard(app));
+          });
+        } else if (state.apps.length) {
+          statusEl.hidden = false;
+          statusEl.className = "status";
+          clear(statusEl);
+          statusEl.appendChild(el("div", "title", "没有匹配的程序"));
+          statusEl.appendChild(el("span", "hint", "换个关键词或筛选条件试试。"));
+        } else {
+          statusEl.hidden = false;
+          statusEl.className = "status";
+          clear(statusEl);
+          statusEl.appendChild(el("div", "title", "还没有发布记录"));
+          statusEl.appendChild(el("span", "hint", "第一版程序发布后会显示在这里。"));
+        }
+      }
+
+      function loadManifest() {
+        grid.hidden = true;
+        toolbar.hidden = true;
+        updatedEl.textContent = "正在读取清单…";
+        setStatus("", "正在加载发布清单…");
+
+        fetch("apps.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (manifest) {
+            state.apps = normalizeApps(manifest);
+            state.updatedAt = manifest.updatedAt ? String(manifest.updatedAt) : "";
+            if (state.updatedAt) {
+              var dt = formatDateTime(state.updatedAt);
+              updatedEl.textContent = dt ? "清单更新于 " + dt : "清单已加载";
+            } else {
+              updatedEl.textContent = "清单已加载";
+            }
+            if (state.apps.length) {
+              toolbar.hidden = false;
+              state.activeType = "all";
+              state.query = "";
+              searchEl.value = "";
+              renderFilters();
+            }
+            grid.hidden = false;
+            renderGrid();
+          })
+          .catch(function (err) {
+            state.apps = [];
+            toolbar.hidden = true;
+            grid.hidden = true;
+            updatedEl.textContent = "清单读取失败";
+            setStatus("error", "发布清单读取失败", (err && err.message) || "请稍后重试", true);
+          });
+      }
+
+      searchEl.addEventListener("input", function () {
+        state.query = searchEl.value;
+        renderGrid();
+      });
+
+      grid.addEventListener("click", function (event) {
+        var btn = event.target && event.target.closest ? event.target.closest(".copy-btn") : null;
+        if (!btn) return;
+        var text = btn.getAttribute("data-hash") || "";
+        var done = function () {
+          btn.textContent = "已复制";
+          setTimeout(function () {
+            btn.textContent = "复制 SHA256";
+          }, 1500);
+        };
+        var fail = function () {
+          btn.textContent = "复制失败";
+          setTimeout(function () {
+            btn.textContent = "复制 SHA256";
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {
+            fallbackCopy(text) ? done() : fail();
+          });
+        } else {
+          fallbackCopy(text) ? done() : fail();
+        }
+      });
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      loadManifest();
+    })();
+  </script>
+</body>
+</html>
