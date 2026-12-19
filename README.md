@@ -8,7 +8,6 @@
 
 | 程序 | 类型 | 状态 |
 | --- | --- | --- |
-| Excel核价助手 | Windows 应用 | 已接入 |
 | 店铺提成助手 | Chrome 扩展 | 待接入 |
 | Spec Edit Helper | 油猴脚本 | 待接入 |
 | Project Zomboid Mods | 游戏 Mod | 待接入 |
@@ -17,8 +16,8 @@
 
 ## 下载与安装
 
-- **Windows 安装包**：下载 `ExcelCleaner-v<版本>-Setup.exe`，双击后按提示安装。安装到当前用户目录，不需要管理员权限。
-- **便携版**：下载 `ExcelCleaner-v<版本>-Portable.zip` 并解压后直接运行。
+- **Windows 安装包**：下载 `<程序名>-v<版本>-Setup.exe`，双击后按提示安装。安装到当前用户目录，不需要管理员权限。
+- **便携版**：下载 `<程序名>-v<版本>-Portable.zip` 并解压后直接运行。
 - **校验**：发布页和 `apps.json` 均提供 SHA256 与文件大小，可在 PowerShell 中执行 `Get-FileHash -Algorithm SHA256 <文件名>` 核对。
 
 ## 目录结构
@@ -35,7 +34,7 @@ release-hub/
 
 ## 发布约定
 
-- 一个程序的版本对应一个 GitHub Release，tag 为 `<app-id>-v<版本>`，例如 `excel-cleaner-v2.5.1`。
+- 一个程序的版本对应一个 GitHub Release，tag 为 `<app-id>-v<版本>`，例如 `app-id-v1.0.0`。
 - 先上传 Release 资产，再更新 `docs/apps.json`，确保清单里的下载地址已经可用。
 - 清单格式为 `schema: 1`，字段说明见 `docs/apps.json` 中的现有条目。
 - 发布资产和清单都只使用 HTTPS 链接，并在清单中提供 SHA256 和文件大小。

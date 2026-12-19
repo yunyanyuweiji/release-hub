@@ -1,33 +1,5 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-19T12:48:21Z",
-  "apps": {
-    "excel-cleaner": {
-      "name": "Excel核价助手",
-      "type": "windows-app",
-      "version": "2.5.1",
-      "channel": "stable",
-      "publishedAt": "2026-12-19T12:48:21Z",
-      "notes": "2.5.1：新增批量/活动模式自定义导出目录；修复单文件批量导出时仍提示“请先选择导出位置”的问题。\n2.5.0：改为按表头文字自动定位“当前底价”“建议底价”“动作”三列，兼容表头位置变化；高级参数精简为供货价、活动价、低价三项；旧版配置自动重置。",
-      "mandatory": false,
-      "minVersion": null,
-      "releaseUrl": "https://github.com/yunyanyuweiji/release-hub/releases/tag/excel-cleaner-v2.5.1",
-      "assets": [
-        {
-          "kind": "installer",
-          "name": "ExcelCleaner-v2.5.1-Setup.exe",
-          "url": "https://github.com/yunyanyuweiji/release-hub/releases/download/excel-cleaner-v2.5.1/ExcelCleaner-v2.5.1-Setup.exe",
-          "sha256": "e56845a4b10a3e921f99d34483f6f17a92ca0bff2cb505e1f0495f11760025f2",
-          "size": 40555249
-        },
-        {
-          "kind": "portable",
-          "name": "ExcelCleaner-v2.5.1-Portable.zip",
-          "url": "https://github.com/yunyanyuweiji/release-hub/releases/download/excel-cleaner-v2.5.1/ExcelCleaner-v2.5.1-Portable.zip",
-          "sha256": "0e45511beea886f98b8588109fd415f1a09929ef1d09caec96e126f6329fd737",
-          "size": 40464522
-        }
-      ]
-    }
-  }
+  "updatedAt": "2026-12-19T15:04:19Z",
+  "apps": {}
 }
